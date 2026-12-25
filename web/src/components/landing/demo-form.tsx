@@ -91,6 +91,7 @@ export function DemoForm() {
           <div className="flex flex-col gap-2">
             <Label htmlFor="demo-message">Message</Label>
             <Textarea
+              className="rounded-xl"
               id="demo-message"
               required
               rows={4}

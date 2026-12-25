@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { TIER_CHART } from "@/components/dashboard/tier-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { PlatformDay, PlatformMetrics, PlatformOverview } from "@/lib/graphql/platform";
 
@@ -97,7 +98,7 @@ export function AdminMetrics({
           </CardHeader>
           <CardContent className="space-y-5">
             <div>
-              <p className="text-3xl font-medium tracking-tight">
+              <p className="text-[28px] font-medium tracking-tight">
                 {metrics ? money(metrics.mrr) : "—"}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -119,7 +120,7 @@ export function AdminMetrics({
             <ColumnChart days={days} />
             <div className="mt-3 flex gap-4 text-xs text-muted-foreground">
               <Legend swatch="bg-primary" label="Workspaces" />
-              <Legend swatch="bg-foreground/35" label="Users" />
+              <Legend swatch="bg-foreground/40" label="Users" />
             </div>
           </CardContent>
         </Card>
@@ -165,7 +166,7 @@ function Stat({
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-3xl font-medium tracking-tight text-foreground">{value}</p>
+        <p className="text-[28px] font-medium tracking-tight text-foreground">{value}</p>
         {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
@@ -343,9 +344,9 @@ function ColumnChart({ days }: { days: PlatformDay[] }) {
 
 function TierDonut({ hot, warm, cold }: { hot: number; warm: number; cold: number }) {
   const slices = [
-    { label: "Hot", value: hot, className: "text-orange-500" },
-    { label: "Warm", value: warm, className: "text-primary" },
-    { label: "Cold", value: cold, className: "text-sky-500" },
+    { label: "Hot", value: hot, className: TIER_CHART.HOT },
+    { label: "Warm", value: warm, className: TIER_CHART.WARM },
+    { label: "Cold", value: cold, className: TIER_CHART.COLD },
   ];
   const total = hot + warm + cold;
   const radius = 38;

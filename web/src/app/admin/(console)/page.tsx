@@ -29,7 +29,7 @@ export default function AdminOverviewPage() {
         title="Overview"
         description="Revenue, pipeline, and signup activity across every workspace."
       />
-      <main className="flex-1 space-y-8 px-8 pb-10 pt-4">
+      <main className="flex-1 space-y-8 px-4 pb-10 pt-4 sm:px-8">
         <AdminMetrics
           overview={overview.data?.platformOverview}
           metrics={metrics.data?.platformMetrics}

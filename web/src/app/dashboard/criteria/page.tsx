@@ -45,7 +45,7 @@ export default function CriteriaPage() {
         title="Qualification Criteria"
         description="Tell the agent what a good lead looks like for your team"
       />
-      <main className="flex-1 px-8 pb-10 pt-4">
+      <main className="flex-1 px-4 pb-10 pt-4 sm:px-8">
         <Card className="max-w-2xl border-border">
           <CardHeader>
             <CardTitle>Criteria</CardTitle>
@@ -64,7 +64,6 @@ export default function CriteriaPage() {
                   setCriteria(e.target.value);
                   setDirty(true);
                 }}
-                className="text-sm"
               />
               <p className="text-xs text-muted-foreground">
                 The agent reasons over this text for every incoming lead, it
@@ -75,7 +74,7 @@ export default function CriteriaPage() {
               <Button
                 onClick={handleSave}
                 disabled={saving || queryLoading}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
+                size="lg"
               >
                 {saving ? "Saving…" : "Save criteria"}
               </Button>

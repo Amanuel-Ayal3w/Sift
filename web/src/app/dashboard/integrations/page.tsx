@@ -64,7 +64,7 @@ export default function IntegrationsPage() {
         title="Integrations"
         description="Connect the channels your leads come from"
       />
-      <main className="flex-1 space-y-6 px-8 pb-10 pt-4">
+      <main className="flex-1 space-y-4 px-4 pb-10 pt-4 sm:px-8">
         <Card className="max-w-2xl border-border">
           <CardHeader>
             <CardTitle>Your webhook URL</CardTitle>
@@ -77,21 +77,18 @@ export default function IntegrationsPage() {
             <div className="flex items-center gap-2">
               <Input
                 readOnly
+                aria-label="Webhook URL"
                 value={webhookUrl}
-                className="h-10 flex-1 font-mono text-xs"
+                className="flex-1 font-mono text-xs"
               />
-              <button
-                type="button"
-                onClick={copyWebhook}
-                className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-              >
+              <Button type="button" variant="outline" size="lg" onClick={copyWebhook}>
                 {copied ? (
-                  <Check className="size-3.5 text-primary" />
+                  <Check className="text-primary" />
                 ) : (
-                  <Copy className="size-3.5" />
+                  <Copy />
                 )}
                 {copied ? "Copied" : "Copy"}
-              </button>
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -126,7 +123,6 @@ export default function IntegrationsPage() {
                   placeholder="you@gmail.com"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="h-10"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -139,7 +135,6 @@ export default function IntegrationsPage() {
                   placeholder={connected ? "Saved — enter a new one to replace it" : "16-character app password"}
                   value={appPassword}
                   onChange={(event) => setAppPassword(event.target.value)}
-                  className="h-10"
                 />
                 <p className="text-xs text-muted-foreground">
                   Google Account, then Security, then App passwords. This is not your normal Gmail password.
@@ -147,11 +142,11 @@ export default function IntegrationsPage() {
               </div>
               {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
               {saved ? <p className="text-sm text-primary">Gmail connected.</p> : null}
-              <div className="flex justify-end">
+              <div>
                 <Button
                   type="submit"
                   disabled={connecting}
-                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                  size="lg"
                 >
                   {connecting ? "Connecting…" : "Connect Gmail"}
                 </Button>
