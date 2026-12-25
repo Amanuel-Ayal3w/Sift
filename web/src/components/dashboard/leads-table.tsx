@@ -35,7 +35,7 @@ const statusStyles: Record<LeadStatus, string> = {
   NEW: "border-transparent bg-primary text-primary-foreground",
   REVIEWED: "border-transparent bg-muted text-foreground",
   CONTACTED: "border-transparent bg-muted text-muted-foreground",
-  ARCHIVED: "border-transparent bg-muted text-muted-foreground/70",
+  ARCHIVED: "border-border bg-transparent text-muted-foreground",
 };
 
 function matchesSearch(lead: Lead, search: string) {
@@ -58,7 +58,7 @@ export function LeadsTable({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [sendError, setSendError] = useState<{ id: string; message: string } | null>(null);
-  const { data, loading } = useQuery<LeadsResult, LeadsVars>(LEADS_QUERY, {
+  const { data, loading, error } = useQuery<LeadsResult, LeadsVars>(LEADS_QUERY, {
     variables: { status: statusFilter },
   });
   const { data: integrations } = useQuery<IntegrationsResult>(INTEGRATIONS_QUERY);
@@ -98,7 +98,13 @@ export function LeadsTable({
   if (leads.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground glass">
-        No leads yet.
+        {error && !data
+          ? "Could not load leads."
+          : search.trim()
+            ? "No matching leads."
+            : statusFilter === "NEW"
+              ? "No new leads."
+              : "No leads yet."}
       </div>
     );
   }
@@ -108,25 +114,25 @@ export function LeadsTable({
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="h-11 pl-5 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead className="pl-5">
               Lead
             </TableHead>
-            <TableHead className="h-11 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead>
               Company
             </TableHead>
-            <TableHead className="h-11 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead>
               Source
             </TableHead>
-            <TableHead className="h-11 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead>
               Score
             </TableHead>
-            <TableHead className="h-11 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead>
               Tier
             </TableHead>
-            <TableHead className="h-11 font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead>
               Status
             </TableHead>
-            <TableHead className="h-11 pr-5 text-right font-mono text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <TableHead className="pr-5 text-right">
               Time
             </TableHead>
           </TableRow>
@@ -205,7 +211,7 @@ export function LeadsTable({
                             <Sparkles className="size-3.5 text-primary" />
                           </span>
                           <div>
-                            <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <p className="label-mono mb-1">
                               Agent reasoning
                             </p>
                             <p className="text-sm leading-relaxed text-foreground">
@@ -221,7 +227,7 @@ export function LeadsTable({
                             <Mail className="size-3.5 text-muted-foreground" />
                           </span>
                           <div>
-                            <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <p className="label-mono mb-1">
                               {lead.source === "Email" ? "Email they sent" : "Their message"}
                             </p>
                             <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">
@@ -235,7 +241,7 @@ export function LeadsTable({
                         <div className="rounded-xl border border-border bg-card p-4">
                           <div className="mb-2 flex items-center gap-2">
                             <MessageSquareText className="size-3.5 text-muted-foreground" />
-                            <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <p className="label-mono">
                               {lead.status === "CONTACTED" ? "Emailed reply" : "Draft reply"}
                             </p>
                           </div>
@@ -264,7 +270,6 @@ export function LeadsTable({
                                   sendingId === lead.id
                                 }
                                 onClick={() => emailReply(lead.id)}
-                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                               >
                                 {sendingId === lead.id ? "Sending…" : "Send email"}
                               </Button>

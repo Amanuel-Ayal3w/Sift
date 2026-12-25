@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Building2, LayoutDashboard, Users } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -57,7 +56,7 @@ export function AdminSidebar({ email }: { email: string }) {
       </div>
 
       <div className="px-5 pt-4 pb-3">
-        <p className="font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+        <p className="label-mono">
           Super admin
         </p>
         <p className="mt-1 truncate text-sm font-medium text-foreground">{email}</p>
@@ -86,10 +85,6 @@ export function AdminSidebar({ email }: { email: string }) {
           );
         })}
       </nav>
-
-      <div className="border-t border-border p-2">
-        <ThemeToggle showLabel />
-      </div>
     </aside>
   );
 }

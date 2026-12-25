@@ -15,17 +15,19 @@ export function RingMeter({ percent }: { percent: number }) {
         strokeWidth="3.5"
         className="text-muted-foreground/20"
       />
-      <circle
-        cx="24"
-        cy="24"
-        r={radius}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeDasharray={`${dash} ${circumference}`}
-        className="text-primary"
-      />
+      {pct > 0 && (
+        <circle
+          cx="24"
+          cy="24"
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeDasharray={`${dash} ${circumference}`}
+          className="text-primary"
+        />
+      )}
     </svg>
   );
 }

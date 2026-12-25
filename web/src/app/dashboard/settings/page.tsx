@@ -43,12 +43,12 @@ export default function SettingsPage() {
         title="Settings"
         description="Manage your workspace and account"
       />
-      <main className="flex-1 px-8 pb-10 pt-4">
+      <main className="flex-1 px-4 pb-10 pt-4 sm:px-8">
         <Card className="max-w-2xl border-border">
           <CardHeader>
             <CardTitle>Workspace</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-5">
+          <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <Label htmlFor="workspace">Workspace name</Label>
               <Input
@@ -56,7 +56,6 @@ export default function SettingsPage() {
                 value={name}
                 disabled={queryLoading}
                 onChange={(e) => setName(e.target.value)}
-                className="h-11 rounded-xl"
               />
             </div>
 
@@ -69,7 +68,6 @@ export default function SettingsPage() {
                 type="email"
                 value={meData?.me.email ?? ""}
                 disabled
-                className="h-11 rounded-xl"
               />
             </div>
 
@@ -77,7 +75,7 @@ export default function SettingsPage() {
               <Button
                 onClick={handleSave}
                 disabled={saving || queryLoading}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
+                size="lg"
               >
                 {saving ? "Saving…" : "Save changes"}
               </Button>

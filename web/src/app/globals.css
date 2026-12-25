@@ -43,6 +43,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --shadow-card: var(--card-shadow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -53,44 +54,47 @@
 }
 
 :root {
+  /* Text and background pairs here meet 4.5:1. Recheck when changing one; see web/DESIGN.md. */
   --background: #ffffff;
   --foreground: #000000;
   --card: #ffffff;
   --card-foreground: #000000;
   --popover: #ffffff;
   --popover-foreground: #000000;
-  --primary: #4c9d73;
+  --primary: #38835e;
   --primary-foreground: #ffffff;
-  --lime: #4c9d73;
+  --lime: #38835e;
   --lime-foreground: #ffffff;
   --surface-dark: #000000;
   --secondary: #f4f4f4;
   --secondary-foreground: #000000;
   --muted: #f4f4f4;
-  --muted-foreground: #737373;
+  --muted-foreground: #6b6b6b;
   --accent: #e8f6ee;
   --accent-foreground: #2f7a56;
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.52 0.22 27.325);
   --border: #e8e8e8;
   --input: #e8e8e8;
-  --ring: #4c9d73;
-  --chart-1: #4c9d73;
+  --ring: #38835e;
+  --chart-1: #38835e;
   --chart-2: #737373;
   --chart-3: #404040;
   --chart-4: #171717;
   --chart-5: #000000;
   --radius: 0.85rem;
+  --card-shadow: 0 0 #0000;
   --sidebar: #ffffff;
   --sidebar-foreground: #000000;
-  --sidebar-primary: #4c9d73;
+  --sidebar-primary: #38835e;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f4f4f4;
   --sidebar-accent-foreground: #000000;
   --sidebar-border: #e8e8e8;
-  --sidebar-ring: #4c9d73;
+  --sidebar-ring: #38835e;
 }
 
 .dark {
+  --card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 28px rgba(0, 0, 0, 0.22);
   --background: #171717;
   --foreground: #f5f5f5;
   --card: #222222;
@@ -146,6 +150,17 @@
   }
 }
 
+/* The one label style: card titles, table headers, metric names, sidebar captions. */
+@utility label-mono {
+  font-family: var(--font-geist-mono);
+  font-size: 11px;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -192,7 +207,6 @@
 .dark .glass,
 .dark .bg-card,
 .dark [data-slot="card"] {
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    0 8px 28px rgba(0, 0, 0, 0.22);
+  /* Must be the utility, not a raw box-shadow, so it stacks with focus rings. */
+  @apply shadow-card;
 }

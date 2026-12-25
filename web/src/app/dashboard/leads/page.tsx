@@ -15,14 +15,15 @@ export default function LeadsPage() {
         title="Leads"
         description="Leads from email, forms, and webhooks, scored and ready to reply"
       />
-      <main className="flex-1 space-y-4 px-8 pb-10 pt-4">
+      <main className="flex-1 space-y-4 px-4 pb-10 pt-4 sm:px-8">
         <div className="relative max-w-sm">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Search leads"
             placeholder="Search by name or company"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-10 rounded-xl bg-card pl-9 glass"
+            className="bg-card pl-9"
           />
         </div>
         <LeadsTable search={search} />

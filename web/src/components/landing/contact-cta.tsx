@@ -139,6 +139,7 @@ export function ContactSection() {
             <div className="flex flex-col gap-2">
               <Label htmlFor="message">Message</Label>
               <Textarea
+                className="rounded-xl"
                 id="message"
                 required
                 rows={4}

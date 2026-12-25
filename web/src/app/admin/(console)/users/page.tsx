@@ -31,12 +31,12 @@ export default function AdminUsersPage() {
         title="Users"
         description="Everyone with a workspace account."
       />
-      <main className="flex-1 space-y-4 px-8 pb-10 pt-4">
+      <main className="flex-1 space-y-4 px-4 pb-10 pt-4 sm:px-8">
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by email, workspace, or role"
-          className="h-11 max-w-sm rounded-xl"
+          className="max-w-sm"
         />
         <UserTable
           users={filtered}

@@ -32,12 +32,12 @@ export default function AdminWorkspacesPage() {
         title="Workspaces"
         description="Suspend a workspace to stop logins, new leads, and scoring. Existing data stays put."
       />
-      <main className="flex-1 space-y-4 px-8 pb-10 pt-4">
+      <main className="flex-1 space-y-4 px-4 pb-10 pt-4 sm:px-8">
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by workspace or owner"
-          className="h-11 max-w-sm rounded-xl"
+          className="max-w-sm"
         />
         <WorkspaceTable
           workspaces={filtered}
